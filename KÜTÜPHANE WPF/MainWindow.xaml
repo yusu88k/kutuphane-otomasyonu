@@ -1,0 +1,1225 @@
+﻿ <Window x:Class="KÜTÜPHANE_WPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        mc:Ignorable="d"
+        Title="Kütüphane Yönetim Sistemi" Height="768" Width="1366"
+        WindowStartupLocation="CenterScreen" ResizeMode="CanResizeWithGrip"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        TextElement.FontWeight="Regular"
+        TextElement.FontSize="13"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="Auto"
+        Background="{DynamicResource MaterialDesignPaper}"
+        FontFamily="{DynamicResource MaterialDesignFont}"
+        Loaded="Window_Loaded">
+
+    <Grid>
+        <!-- ekrani ikiye bolduk sol taraf menu sag taraf icerik -->
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="78.8"/>
+            <ColumnDefinition Width="65.6"/>
+            <ColumnDefinition Width="135.6"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- KIŞ ARKA PLANI - tüm pencereyi kaplar, en alta yerleşir -->
+        <Grid Grid.ColumnSpan="4">
+            <!-- Açık maviden koyu maviye gradient -->
+            <Rectangle x:Name="rectArkaPlan">
+                <Rectangle.Fill>
+                    <LinearGradientBrush x:Name="brushArkaPlan" StartPoint="0.2,0" EndPoint="0.8,1">
+                        <GradientStop x:Name="gsArkaPlan1" Color="#B2EBF2" Offset="0"/>
+                        <GradientStop x:Name="gsArkaPlan2" Color="#26C6DA" Offset="0.55"/>
+                        <GradientStop x:Name="gsArkaPlan3" Color="#006064" Offset="1"/>
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+
+            <!-- Büyük okul logosu yarı saydam watermark -->
+            <Image x:Name="imgArkaPlanLogo" Source="https://i.hizliresim.com/aijg51b.png"
+                   Width="430" Height="430" Opacity="0.13"
+                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                   Margin="280,0,0,0"/>
+
+            <Grid x:Name="gridKisDekorlari">
+                <!-- Dekoratif küçük kar taneleri köşelere dağıtılmış -->
+                <materialDesign:PackIcon Kind="Snowflake" Width="52" Height="52"
+                                      Foreground="White" Opacity="0.5"
+                                      HorizontalAlignment="Right" VerticalAlignment="Top"
+                                      Margin="0,32,115,0"/>
+            <materialDesign:PackIcon Kind="Snowflake" Width="28" Height="28"
+                                      Foreground="White" Opacity="0.4"
+                                      HorizontalAlignment="Right" VerticalAlignment="Top"
+                                      Margin="0,108,295,0"/>
+            <materialDesign:PackIcon Kind="Snowflake" Width="20" Height="20"
+                                      Foreground="White" Opacity="0.45"
+                                      HorizontalAlignment="Right" VerticalAlignment="Top"
+                                      Margin="0,58,495,0"/>
+            <materialDesign:PackIcon Kind="Snowflake" Width="62" Height="62"
+                                      Foreground="White" Opacity="0.28"
+                                      HorizontalAlignment="Left" VerticalAlignment="Top"
+                                      Margin="375,65,0,0"/>
+            <materialDesign:PackIcon Kind="Snowflake" Width="18" Height="18"
+                                      Foreground="White" Opacity="0.5"
+                                      HorizontalAlignment="Center" VerticalAlignment="Top"
+                                      Margin="200,88,0,0"/>
+            <materialDesign:PackIcon Kind="Snowflake" Width="26" Height="26"
+                                      Foreground="White" Opacity="0.4"
+                                      HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                                      Margin="475,0,0,158"/>
+            <materialDesign:PackIcon Kind="Snowflake" Width="44" Height="44"
+                                      Foreground="White" Opacity="0.32"
+                                      HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                      Margin="0,0,175,165"/>
+            <materialDesign:PackIcon Kind="Snowflake" Width="16" Height="16"
+                                      Foreground="White" Opacity="0.55"
+                                      HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                      Margin="0,0,420,220"/>
+
+            <!-- Alt beyaz dalgalı kar yığını -->
+            <Viewbox Stretch="Fill" VerticalAlignment="Bottom" Height="132" IsHitTestVisible="False">
+                <Canvas Width="1366" Height="132">
+                    <Path Fill="White" Opacity="0.92">
+                        <Path.Data>
+                            M0,92 C100,52 240,80 420,60 C580,42 730,74 920,54 C1080,36 1210,62 1366,46 L1366,132 L0,132 Z
+                        </Path.Data>
+                    </Path>
+                </Canvas>
+            </Viewbox>
+            </Grid>
+        </Grid>
+
+        <!-- sol menunun arka plani beyaz olsun kose oval olsun dedik -->
+        <Border Grid.Column="0" Background="White" CornerRadius="0,20,20,0" Grid.ColumnSpan="3">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="25" ShadowDepth="2" Opacity="0.15" Direction="0"/>
+            </Border.Effect>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Margin="0,50,0,40" HorizontalAlignment="Center">
+                    <Border Width="80" Height="80" CornerRadius="40" Background="#E0F7FA" Margin="0,0,0,15">
+                        <Image x:Name="imgSolMenuLogo" Source="https://i.hizliresim.com/aijg51b.png" Margin="10"/>
+                    </Border>
+                    <TextBlock x:Name="txtSolMenuOkulAdi" Text="Bahçeşehir BIST" FontWeight="Bold" FontSize="26" Foreground="#0097A7" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Kütüphane Yönetim Sistemi" FontSize="12" Foreground="#888" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Margin="15,0,15,0">
+                    <Button x:Name="btnMenuDashboard" Click="Menu_Click" Tag="Ana Sayfa" Style="{StaticResource MaterialDesignFlatButton}" Height="60" Background="#E0F7FA" Foreground="#00ACC1" HorizontalContentAlignment="Left" Margin="0,5,0,5" materialDesign:ButtonAssist.CornerRadius="10">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="ViewDashboard" Width="24" Height="24" Margin="15,0,20,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Ana Sayfa" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button x:Name="btnMenuOdunc" Click="Menu_Click" Tag="Ödünç İşlemleri" Style="{StaticResource MaterialDesignFlatButton}" Height="60" Foreground="#666" HorizontalContentAlignment="Left" Margin="0,5,0,5" materialDesign:ButtonAssist.CornerRadius="10">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="SwapHorizontalBold" Width="24" Height="24" Margin="15,0,20,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Ödünç İşlemleri" FontSize="15" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button x:Name="btnMenuKitap" Click="Menu_Click" Tag="Kitap Yönetimi" Style="{StaticResource MaterialDesignFlatButton}" Height="60" Foreground="#666" HorizontalContentAlignment="Left" Margin="0,5,0,5" materialDesign:ButtonAssist.CornerRadius="10">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="BookOpenVariant" Width="24" Height="24" Margin="15,0,20,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Kitap Yönetimi" FontSize="15" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button x:Name="btnMenuUye" Click="Menu_Click" Tag="Üye Yönetimi" Style="{StaticResource MaterialDesignFlatButton}" Height="60" Foreground="#666" HorizontalContentAlignment="Left" Margin="0,5,0,5" materialDesign:ButtonAssist.CornerRadius="10">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="AccountGroup" Width="24" Height="24" Margin="15,0,20,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Üye Yönetimi" FontSize="15" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button x:Name="btnMenuRapor" Click="Menu_Click" Tag="Raporlar" Style="{StaticResource MaterialDesignFlatButton}" Height="60" Foreground="#666" HorizontalContentAlignment="Left" Margin="0,5,0,5" materialDesign:ButtonAssist.CornerRadius="10">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="ChartBar" Width="24" Height="24" Margin="15,0,20,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Kayıt Defteri" FontSize="15" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button x:Name="btnMenuAyarlar" Click="Menu_Click" Tag="Ayarlar" Style="{StaticResource MaterialDesignFlatButton}" Height="60" Foreground="#666" HorizontalContentAlignment="Left" Margin="0,5,0,5" materialDesign:ButtonAssist.CornerRadius="10">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="Settings" Width="24" Height="24" Margin="15,0,20,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Ayarlar" FontSize="15" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button x:Name="btnMenuAdminGiris" Click="AdminGiris_Click" Tag="Yönetici Girişi" Style="{StaticResource MaterialDesignFlatButton}" Height="60" Foreground="#666" HorizontalContentAlignment="Left" Margin="0,5,0,5" materialDesign:ButtonAssist.CornerRadius="10">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="ShieldAccount" Width="24" Height="24" Margin="15,0,20,0" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="txtAdminGirisMetni" Text="Yönetici Girişi" FontSize="15" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- kar efekti burasi biraz suslu olsun diye ekledim -->
+                    <Canvas Height="80" ClipToBounds="True" Margin="0,20,0,0">
+                        <!-- kar baslatiyoz basinca her yer kar oluyor -->
+                    </Canvas>
+                </StackPanel>
+
+                <Button Grid.Row="2" Margin="20,20,20,30" Height="50" 
+                        Background="#FFEBEE" BorderBrush="{x:Null}" Foreground="#D32F2F"
+                        Style="{StaticResource MaterialDesignFlatButton}"
+                        materialDesign:ButtonAssist.CornerRadius="10"
+                        Click="CikisYap_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="Logout" Width="22" Height="22" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="Çıkış Yap" FontWeight="Bold" FontSize="15" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="3" Background="Transparent">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="265*"/>
+                <ColumnDefinition Width="821*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+
+
+            <!-- Ana Sayfa / Dashboard Görünümü -->
+            <Grid x:Name="viewDashboard" Grid.RowSpan="2" Visibility="Visible" Background="Transparent" Grid.ColumnSpan="2">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="50,40,50,40">
+                        <TextBlock Text="Ana Sayfa" FontSize="32" FontWeight="Bold" Foreground="#006064" Margin="0,0,0,5"/>
+                        <TextBlock Text="Kütüphane genel durumu ve istatistikleri" FontSize="15" Foreground="#00838F" Margin="0,0,0,25"/>
+
+                        <!-- İstatistik Kartları -->
+                        <Grid Margin="0,0,0,25">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <materialDesign:Card Grid.Column="0" Margin="0,0,10,0" UniformCornerRadius="14" Padding="20" Background="White">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                        <materialDesign:PackIcon Kind="BookOpenVariant" Width="28" Height="28" Foreground="#00BCD4" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                        <TextBlock Text="Toplam Kitap" FontSize="14" Foreground="#888" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <TextBlock x:Name="txtDashToplamKitap" Text="0" FontSize="36" FontWeight="Bold" Foreground="#00BCD4"/>
+                                    <TextBlock x:Name="txtDashToplamStok" Text="Stok: 0" FontSize="13" Foreground="#999" Margin="0,5,0,0"/>
+                                </StackPanel>
+                            </materialDesign:Card>
+
+                            <materialDesign:Card Grid.Column="1" Margin="10,0,10,0" UniformCornerRadius="14" Padding="20" Background="White">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                        <materialDesign:PackIcon Kind="AccountGroup" Width="28" Height="28" Foreground="#9C27B0" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                        <TextBlock Text="Toplam Üye" FontSize="14" Foreground="#888" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <TextBlock x:Name="txtDashToplamUye" Text="0" FontSize="36" FontWeight="Bold" Foreground="#9C27B0"/>
+                                </StackPanel>
+                            </materialDesign:Card>
+
+                            <materialDesign:Card Grid.Column="2" Margin="10,0,10,0" UniformCornerRadius="14" Padding="20" Background="White">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                        <materialDesign:PackIcon Kind="SwapHorizontalBold" Width="28" Height="28" Foreground="#2196F3" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                        <TextBlock Text="Aktif Ödünç" FontSize="14" Foreground="#888" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <TextBlock x:Name="txtDashAktifOdunc" Text="0" FontSize="36" FontWeight="Bold" Foreground="#2196F3"/>
+                                </StackPanel>
+                            </materialDesign:Card>
+
+                            <materialDesign:Card Grid.Column="3" Margin="10,0,0,0" UniformCornerRadius="14" Padding="20" Background="White">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                        <materialDesign:PackIcon Kind="ClockAlert" Width="28" Height="28" Foreground="#E53935" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                        <TextBlock Text="Geciken" FontSize="14" Foreground="#888" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <TextBlock x:Name="txtDashGeciken" Text="0" FontSize="36" FontWeight="Bold" Foreground="#E53935"/>
+                                </StackPanel>
+                            </materialDesign:Card>
+                        </Grid>
+
+                        <!-- En Çok Okunan Kitaplar + En Aktif Üyeler -->
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <materialDesign:Card Grid.Column="0" Margin="0,0,10,0" UniformCornerRadius="12" Padding="25" Background="White">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                                        <materialDesign:PackIcon Kind="Star" Width="22" Height="22" Foreground="#FF9800" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="En Çok Okunan 5 Kitap" FontWeight="Bold" FontSize="16" Foreground="#444"/>
+                                    </StackPanel>
+                                    <DataGrid x:Name="dgDashEnCokKitap" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" HeadersVisibility="Column" GridLinesVisibility="None" Background="White" materialDesign:DataGridAssist.CellPadding="10 8 10 8" MaxHeight="260">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="KİTAP ADI" Binding="{Binding KitapAdi}" Width="*" FontWeight="Bold"/>
+                                            <DataGridTextColumn Header="ÖDÜNÇ SAYISI" Binding="{Binding OduncSayisi}" Width="110"/>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                    <TextBlock x:Name="txtDashKitapBos" Text="Henüz ödünç işlemi yapılmamış." FontSize="14" Foreground="#BDBDBD" HorizontalAlignment="Center" Margin="0,25,0,25" Visibility="Collapsed"/>
+                                </StackPanel>
+                            </materialDesign:Card>
+
+                            <materialDesign:Card Grid.Column="1" Margin="10,0,0,0" UniformCornerRadius="12" Padding="25" Background="White">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                                        <materialDesign:PackIcon Kind="AccountStar" Width="22" Height="22" Foreground="#9C27B0" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="En Aktif 5 Üye" FontWeight="Bold" FontSize="16" Foreground="#444"/>
+                                    </StackPanel>
+                                    <DataGrid x:Name="dgDashEnAktifUye" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" HeadersVisibility="Column" GridLinesVisibility="None" Background="White" materialDesign:DataGridAssist.CellPadding="10 8 10 8" MaxHeight="260">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="ÜYE ADI" Binding="{Binding UyeAdi}" Width="*" FontWeight="Bold"/>
+                                            <DataGridTextColumn Header="SINIF" Binding="{Binding Sinif}" Width="80"/>
+                                            <DataGridTextColumn Header="ÖDÜNÇ SAYISI" Binding="{Binding OduncSayisi}" Width="110"/>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                    <TextBlock x:Name="txtDashUyeBos" Text="Henüz ödünç işlemi yapılmamış." FontSize="14" Foreground="#BDBDBD" HorizontalAlignment="Center" Margin="0,25,0,25" Visibility="Collapsed"/>
+                                </StackPanel>
+                            </materialDesign:Card>
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+
+            <StackPanel x:Name="panelOduncTop" Grid.Row="0" Margin="50,40,50,20" Grid.ColumnSpan="2" Visibility="Collapsed">
+
+                <Grid Grid.Row="0">
+                    <!-- ust kisim baslik ve kullanici bilgisi burda -->
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock x:Name="txtSayfaBaslik" Text="Ödünç İşlemleri" FontSize="32" FontWeight="Bold" Foreground="#006064"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                            <TextBlock Text="Kitap iade ve teslim süreçlerini buradan takip edin. Toplam Kayıt: " FontSize="15" Foreground="#00838F"/>
+                            <TextBlock x:Name="txtToplamOdunc" Text="0" FontSize="15" FontWeight="Bold" Foreground="#00838F"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+
+                        <Border Width="46" Height="46" CornerRadius="23" Background="White" BorderBrush="#00BCD4" BorderThickness="2">
+                            <materialDesign:PackIcon Kind="Account" Width="28" Height="28" Foreground="#00BCD4" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+
+                        <StackPanel Margin="15,0,0,0" VerticalAlignment="Center">
+                            <TextBlock x:Name="txtKullaniciRolu" Text="Personel" FontWeight="Bold" Foreground="#333" Height="26" Width="58"/>
+                        </StackPanel>
+
+                        <Button x:Name="btnTopluSil" Content="Toplu Sil" Click="TopluSil_Click" Style="{StaticResource MaterialDesignOutlinedButton}" Foreground="#E53935" BorderBrush="#E53935" Height="35" Margin="20,0,0,0" VerticalAlignment="Center"/>
+                        <Button Content="Excel'e Aktar" Click="OduncIslemleriniExceleAktar_Click" Style="{StaticResource MaterialDesignOutlinedButton}" Foreground="#1565C0" BorderBrush="#1565C0" Height="35" Margin="10,0,0,0" VerticalAlignment="Center">
+                            <Button.ToolTip>Ödünç işlemlerini CSV dosyasına aktarır</Button.ToolTip>
+                        </Button>
+                        <Button Content="Geciken Raporu" Click="GecikenlerRaporuAktar_Click" Style="{StaticResource MaterialDesignOutlinedButton}" Foreground="#E53935" BorderBrush="#E53935" Height="35" Margin="10,0,0,0" VerticalAlignment="Center">
+                            <Button.ToolTip>Geciken kitapların listesini CSV olarak indirir</Button.ToolTip>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+
+                <Grid Margin="0,30,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- arama kutulari burda filtreleme yapmak icin -->
+                    <!-- Search Filters -->
+                    <materialDesign:Card Grid.Row="0" Margin="0,0,0,20" UniformCornerRadius="10" Padding="20" Background="White">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBox x:Name="txtOduncKitapAra" materialDesign:HintAssist.Hint="Kitap Adı Ara" Margin="0,0,10,0" Style="{StaticResource MaterialDesignFloatingHintTextBox}" FontSize="14" TextChanged="OduncFiltrele_Changed"/>
+                            <TextBox x:Name="txtOduncUyeAra" Grid.Column="1" materialDesign:HintAssist.Hint="Üye Adı Ara" Margin="10,0,10,0" Style="{StaticResource MaterialDesignFloatingHintTextBox}" FontSize="14" TextChanged="OduncFiltrele_Changed"/>
+                            <DatePicker x:Name="dpOduncIslemTarihi" Grid.Column="2" materialDesign:HintAssist.Hint="İşlem Tarihi" Margin="10,0,10,0" Style="{StaticResource MaterialDesignFloatingHintDatePicker}" FontSize="14" SelectedDateChanged="OduncFiltrele_Changed"/>
+
+                            <Button Grid.Column="3" Content="Filtrele" Click="OduncFiltrele_Click" Width="100" Margin="10,10,0,0" Style="{StaticResource MaterialDesignRaisedButton}" Background="#00BCD4" BorderBrush="#00BCD4"/>
+                        </Grid>
+                    </materialDesign:Card>
+
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Button Click="OduncVer_Click" Tag="Ödünç Ver" Grid.Column="0" Height="110" Margin="0,0,10,0" Background="#00BCD4" BorderThickness="0" materialDesign:ButtonAssist.CornerRadius="16">
+                            <Button.Effect>
+                                <DropShadowEffect BlurRadius="15" Color="#00BCD4" Opacity="0.4" ShadowDepth="4"/>
+                            </Button.Effect>
+                            <StackPanel>
+                                <materialDesign:PackIcon Kind="ArrowUpBold" Width="32" Height="32" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                                <TextBlock Text="Ödünç Ver" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Click="TeslimAl_Click" Tag="Teslim Al" Grid.Column="1" Height="110" Margin="10,0,10,0" Background="#26C6DA" BorderThickness="0" materialDesign:ButtonAssist.CornerRadius="16">
+                            <Button.Effect>
+                                <DropShadowEffect BlurRadius="15" Color="#26C6DA" Opacity="0.4" ShadowDepth="4"/>
+                            </Button.Effect>
+                            <StackPanel>
+                                <materialDesign:PackIcon Kind="ArrowDownBold" Width="44" Height="32" HorizontalAlignment="Center" Margin="0,0,0,10" RenderTransformOrigin="0.12,0.467"/>
+                                <TextBlock Text="Teslim Al" FontWeight="Bold" FontSize="16" Width="74" Height="20"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Click="Gecikenler_Click" Tag="Gecikenler" Grid.Column="2" Height="110" Margin="10,0,10,0" Background="White" Foreground="#E53935" BorderThickness="0" materialDesign:ButtonAssist.CornerRadius="16">
+                            <Button.Effect>
+                                <DropShadowEffect BlurRadius="10" Color="#999" Opacity="0.2" ShadowDepth="4"/>
+                            </Button.Effect>
+                            <StackPanel>
+                                <materialDesign:PackIcon Kind="ClockAlert" Width="36" Height="36" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                                <TextBlock Text="Gecikenler" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <materialDesign:Card Grid.Column="3" Margin="10,0,0,0" UniformCornerRadius="16" Padding="15" Background="White">
+                            <materialDesign:Card.Effect>
+                                <DropShadowEffect BlurRadius="10" Color="#999" Opacity="0.2" ShadowDepth="4"/>
+                            </materialDesign:Card.Effect>
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <Grid Grid.Row="0">
+                                    <TextBox x:Name="txtBarkod" materialDesign:HintAssist.Hint="Barkod Tara..." VerticalAlignment="Center" FontSize="15" 
+                                             BorderThickness="0" materialDesign:TextFieldAssist.DecorationVisibility="Hidden"/>
+                                    <Button Click="BarkodOkuyucu_Click" Style="{StaticResource MaterialDesignToolButton}" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="#00BCD4">
+                                        <materialDesign:PackIcon Kind="BarcodeScan" Width="24" Height="24"/>
+                                    </Button>
+                                </Grid>
+
+                                <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                                    <materialDesign:PackIcon Kind="DatabaseSettings" Width="16" Height="16" Foreground="Gray" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                    <TextBlock Text="MySQL Bağlı" FontSize="11" Foreground="Gray" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Grid>
+                        </materialDesign:Card>
+                    </Grid>
+                </Grid>
+            </StackPanel>
+
+            <!-- listeyi burda gosteriyoruz veriler veritabanindan gelmesi planlaniyor -->
+            <materialDesign:Card x:Name="cardOduncBottom" Margin="40,363,40,40" UniformCornerRadius="12" Grid.ColumnSpan="2" Grid.RowSpan="2" Visibility="Collapsed">
+                <DataGrid x:Name="dgIslemler" 
+                          AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+                          SelectionMode="Single" SelectionUnit="FullRow"
+                          HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                          Background="White" materialDesign:DataGridAssist.CellPadding="15 20 15 20" SelectionChanged="dgIslemler_SelectionChanged" Height="339" VerticalAlignment="Top" Margin="0,10,0,0">
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="İŞLEM TARİHİ" Binding="{Binding IslemTarihi}" Width="140"/>
+                        <DataGridTextColumn Header="TESLİM TARİHİ" Binding="{Binding TeslimTarihi}" Width="140"/>
+                        <DataGridTextColumn Header="BARKOD" Binding="{Binding Barkod}" Width="130"/>
+                        <DataGridTextColumn Header="KİTAP ADI" Binding="{Binding KitapAdi}" Width="*" FontWeight="Bold"/>
+                        <DataGridTextColumn Header="ÜYE ADI" Binding="{Binding UyeAdi}" Width="130"/>
+                        <DataGridTextColumn Header="OKUL NO" Binding="{Binding OkulNo}" Width="100"/>
+                        <DataGridTextColumn Header="SINIF" Binding="{Binding Sinif}" Width="80"/>
+
+                        <DataGridTemplateColumn Header="İŞLEM" Width="100">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Content="Düzenle" Click="OduncDuzenle_Click" 
+                                            Style="{StaticResource MaterialDesignOutlinedButton}" 
+                                            BorderBrush="#00BCD4" Foreground="#00BCD4" 
+                                            Height="30" FontSize="11" Padding="10,0"
+                                            materialDesign:ButtonAssist.CornerRadius="4"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTemplateColumn Header="DURUM" Width="150">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Border Background="{Binding DurumRenk}" CornerRadius="15" Padding="15,6" HorizontalAlignment="Center">
+                                        <TextBlock Text="{Binding Durum}" Foreground="White" FontSize="11" FontWeight="Bold"/>
+                                    </Border>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </materialDesign:Card>
+
+            <!-- ayarlar gorunumu burasi gizli basta -->
+            <Grid x:Name="viewAyarlar" Grid.RowSpan="2" Visibility="Collapsed" Background="Transparent" Grid.ColumnSpan="2">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="50,40,50,40">
+                        <TextBlock Text="Ayarlar" FontSize="32" FontWeight="Bold" Foreground="#006064" Margin="0,0,0,5"/>
+                        <TextBlock Text="Veritabanı ve Yönetici Ayarları" FontSize="15" Foreground="#00838F" Margin="0,0,0,25"/>
+
+                        <!-- MySQL Bağlantı Kartı -->
+                        <materialDesign:Card Padding="30" Margin="0,0,0,20" UniformCornerRadius="12">
+                            <StackPanel>
+
+                                <!-- Başlık + Bağlantı Durumu Rozeti -->
+                                <Grid Margin="0,0,0,18">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon Kind="DatabaseCog" Width="26" Height="26" Foreground="#00BCD4" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Veritabanı Bağlantı Ayarları" FontWeight="Bold" FontSize="18" VerticalAlignment="Center" Foreground="#444"/>
+                                    </StackPanel>
+                                    <Border x:Name="borderBaglantiDurum" Grid.Column="1" CornerRadius="12" Padding="14,5" Background="#F5F5F5">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Ellipse x:Name="elBaglantiRenk" Width="9" Height="9" Fill="#BDBDBD" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="txtBaglantiDurum" Text="Test edilmedi" FontSize="12" Foreground="#757575" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+
+                                <!-- Veritabanı Türü -->
+                                <ComboBox x:Name="cmbDbTuru" materialDesign:HintAssist.Hint="Veritabanı Türü" Style="{StaticResource MaterialDesignFloatingHintComboBox}" Margin="0,0,0,15" SelectionChanged="cmbDbTuru_SelectionChanged">
+                                    <ComboBoxItem Content="MySQL" IsSelected="True"/>
+                                    <ComboBoxItem Content="SQLite (Yerel)"/>
+                                </ComboBox>
+
+                                <!-- XAMPP bilgi notu -->
+                                <Border x:Name="borderXamppBilgi" Background="#E3F2FD" CornerRadius="8" Padding="14,10" Margin="0,0,0,20">
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon Kind="InformationOutline" Width="20" Height="20" Foreground="#1565C0" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="XAMPP'ı açın, MySQL servisini Start edin, ardından test butonuna basın." FontSize="12" Foreground="#1565C0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <StackPanel x:Name="panelMySqlAyarlari">
+                                    <!-- Sunucu + Port -->
+                                    <Grid Margin="0,0,0,15">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="3*"/>
+                                            <ColumnDefinition Width="20"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="txtHost" materialDesign:HintAssist.Hint="Sunucu (Host)" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Text="localhost"/>
+                                        <TextBox x:Name="txtPort" Grid.Column="2" materialDesign:HintAssist.Hint="Port" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Text="3306"/>
+                                    </Grid>
+
+                                    <!-- Veritabanı Adı -->
+                                    <TextBox x:Name="txtVeritabaniAdi" materialDesign:HintAssist.Hint="Veritabanı Adı" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,15" Text="kutuphane_db"/>
+
+                                    <!-- Kullanıcı Adı + Şifre -->
+                                    <Grid Margin="0,0,0,25">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="20"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="txtKullaniciAdi" materialDesign:HintAssist.Hint="Kullanıcı Adı" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Text="root"/>
+                                        <PasswordBox x:Name="pwdSifre" Grid.Column="2" materialDesign:HintAssist.Hint="Şifre" Style="{StaticResource MaterialDesignFloatingHintPasswordBox}"/>
+                                    </Grid>
+                                </StackPanel>
+
+                                <!-- Butonlar -->
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <Button x:Name="btnBaglantiTest" Click="BaglantiTest_Click" Margin="0,0,12,0"
+                                            Style="{StaticResource MaterialDesignOutlinedButton}"
+                                            BorderBrush="#00BCD4" Foreground="#00BCD4">
+                                        <StackPanel Orientation="Horizontal">
+                                            <materialDesign:PackIcon Kind="DatabaseCheck" Width="18" Height="18" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="txtBtnTest" Text="Bağlantıyı Test Et" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                    <Button Click="AyarlariKaydet_Click"
+                                            Style="{StaticResource MaterialDesignRaisedButton}"
+                                            Background="#00BCD4" BorderBrush="#00BCD4">
+                                        <StackPanel Orientation="Horizontal">
+                                            <materialDesign:PackIcon Kind="ContentSave" Width="18" Height="18" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                            <TextBlock Text="Kaydet" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+                            </StackPanel>
+                        </materialDesign:Card>
+
+                        <!-- Yönetici Ayarları Kartı -->
+                        <materialDesign:Card Padding="30" UniformCornerRadius="12">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                                    <materialDesign:PackIcon Kind="ShieldAccountOutline" Width="24" Height="24" Foreground="#E53935" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Yönetici Ayarları" FontWeight="Bold" FontSize="18" VerticalAlignment="Center" Foreground="#444"/>
+                                </StackPanel>
+
+                                <CheckBox x:Name="chkSifreSor" Content="Uygulama açılışında şifre sor" IsChecked="True" Margin="0,8"/>
+                                <CheckBox x:Name="chkOnayIste" Content="Kayıt silerken onay iste" IsChecked="True" Margin="0,8"/>
+                                <CheckBox x:Name="chkYedekleme" Content="Yedekleme hatırlatıcısı" Margin="0,8"/>
+
+                                <TextBlock Text="Personel Yetkileri:" FontWeight="Bold" Margin="0,15,0,5" Foreground="#666"/>
+                                <CheckBox x:Name="chkPersonelKitapErisim" Content="Personel Kitap Yönetimine Erişebilsin" Margin="0,4"/>
+                                <CheckBox x:Name="chkPersonelUyeErisim" Content="Personel Üye Yönetimine Erişebilsin" Margin="0,4"/>
+                                <CheckBox x:Name="chkPersonelRaporErisim" Content="Personel Kayıt Defterine Erişebilsin" Margin="0,4"/>
+
+                                <Grid Margin="0,20,0,0">
+                                    <Button Content="Yönetici Oturumunu Kapat" HorizontalAlignment="Left"
+                                            Click="OturumKapat_Click"
+                                            Style="{StaticResource MaterialDesignOutlinedButton}"
+                                            Foreground="#E53935" BorderBrush="#E53935"/>
+                                    <Button Content="Ayarları Kaydet" HorizontalAlignment="Right"
+                                            Click="AyarlariKaydet_Click"
+                                            Style="{StaticResource MaterialDesignRaisedButton}"
+                                            Background="#00BCD4" BorderBrush="#00BCD4"/>
+                                </Grid>
+                            </StackPanel>
+                        </materialDesign:Card>
+
+                        <!-- Görünüm Ayarları Kartı -->
+                        <materialDesign:Card Padding="30" Margin="0,20,0,0" UniformCornerRadius="12">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                                    <materialDesign:PackIcon Kind="Palette" Width="24" Height="24" Foreground="#9C27B0" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Görünüm Ayarları" FontWeight="Bold" FontSize="18" VerticalAlignment="Center" Foreground="#444"/>
+                                </StackPanel>
+
+                                <TextBox x:Name="txtOkulAdi" materialDesign:HintAssist.Hint="Okul Adı (Örn: Bahçeşehir BIST)" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,15" Text="Bahçeşehir BIST"/>
+                                <Grid Margin="0,0,0,20">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="txtLogoUrl" materialDesign:HintAssist.Hint="Logo URL veya Dosya Yolu" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Text="https://i.hizliresim.com/aijg51b.png"/>
+                                    <Button Grid.Column="1" Click="LogoDosyasindan_Click" Style="{StaticResource MaterialDesignOutlinedButton}" Foreground="#9C27B0" BorderBrush="#9C27B0" Height="36" Margin="10,0,0,0" materialDesign:ButtonAssist.CornerRadius="6" ToolTip="Bilgisayardan logo seç">
+                                        <StackPanel Orientation="Horizontal">
+                                            <materialDesign:PackIcon Kind="FolderImage" Width="18" Height="18" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                            <TextBlock Text="Dosyadan Seç" VerticalAlignment="Center" FontSize="13"/>
+                                        </StackPanel>
+                                    </Button>
+                                </Grid>
+
+                                <ComboBox x:Name="cmbTema" materialDesign:HintAssist.Hint="Tema Rengi" Style="{StaticResource MaterialDesignFloatingHintComboBox}" Margin="0,0,0,20">
+                                    <ComboBoxItem Content="Kış (Mavi)"/>
+                                    <ComboBoxItem Content="Bahar (Yeşil)"/>
+                                    <ComboBoxItem Content="Sade (Gri)"/>
+                                </ComboBox>
+
+                                <Button Content="Görünümü Kaydet" HorizontalAlignment="Right"
+                                        Click="AyarlariKaydet_Click"
+                                        Style="{StaticResource MaterialDesignRaisedButton}"
+                                        Background="#9C27B0" BorderBrush="#9C27B0"/>
+                            </StackPanel>
+                        </materialDesign:Card>
+
+                        <!-- Yönetici Şifre Değiştirme Kartı -->
+                        <materialDesign:Card Padding="30" Margin="0,20,0,0" UniformCornerRadius="12">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                                    <materialDesign:PackIcon Kind="Key" Width="24" Height="24" Foreground="#FF9800" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Yönetici Şifresi Değiştir" FontWeight="Bold" FontSize="18" VerticalAlignment="Center" Foreground="#444"/>
+                                </StackPanel>
+
+                                <PasswordBox x:Name="pwdEskiAdminSifre" materialDesign:HintAssist.Hint="Mevcut Şifre" Style="{StaticResource MaterialDesignFloatingHintPasswordBox}" Margin="0,0,0,15"/>
+                                <PasswordBox x:Name="pwdYeniAdminSifre" materialDesign:HintAssist.Hint="Yeni Şifre" Style="{StaticResource MaterialDesignFloatingHintPasswordBox}" Margin="0,0,0,15"/>
+                                <PasswordBox x:Name="pwdYeniAdminSifreTekrar" materialDesign:HintAssist.Hint="Yeni Şifre (Tekrar)" Style="{StaticResource MaterialDesignFloatingHintPasswordBox}" Margin="0,0,0,20"/>
+
+                                <Button Content="Şifreyi Değiştir" HorizontalAlignment="Right"
+                                        Click="AdminSifreDegistir_Click"
+                                        Style="{StaticResource MaterialDesignRaisedButton}"
+                                        Background="#FF9800" BorderBrush="#FF9800"/>
+                            </StackPanel>
+                        </materialDesign:Card>
+
+                        <!-- Excel Aktarım Ayarları Kartı -->
+                        <materialDesign:Card Padding="30" Margin="0,20,0,0" UniformCornerRadius="12">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                                    <materialDesign:PackIcon Kind="MicrosoftExcel" Width="24" Height="24" Foreground="#2E7D32" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Öğrenci Excel Sütun Ayarları" FontWeight="Bold" FontSize="18" VerticalAlignment="Center" Foreground="#444"/>
+                                </StackPanel>
+
+                                <TextBlock Text="Excel'deki sütun numaralarını girin (Örn: A sütunu için 1, B için 2). Soyad ayrı sütundaysa belirtin, yoksa 0 bırakın." FontSize="13" Foreground="#666" Margin="0,0,0,15"/>
+
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="20"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="20"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="txtExcelOkulNoSutun" materialDesign:HintAssist.Hint="Okul No Sütunu" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Text="2"/>
+                                    <TextBox x:Name="txtExcelAdSoyadSutun" Grid.Column="2" materialDesign:HintAssist.Hint="Ad Sütunu" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Text="3"/>
+                                    <TextBox x:Name="txtExcelSinifSutun" Grid.Column="4" materialDesign:HintAssist.Hint="Sınıf Sütunu" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Text="7"/>
+                                </Grid>
+
+                                <Grid Margin="0,0,0,15">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="20"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="20"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="txtExcelSoyadSutun" materialDesign:HintAssist.Hint="Soyad Sütunu (0=Yok)" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Text="4"/>
+                                    <TextBox x:Name="txtExcelBaslangicSatiri" Grid.Column="2" materialDesign:HintAssist.Hint="Başlangıç Satırı" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Text="12"/>
+                                </Grid>
+
+                                <Button Content="Sütun Ayarlarını Kaydet" HorizontalAlignment="Right"
+                                        Click="AyarlariKaydet_Click"
+                                        Style="{StaticResource MaterialDesignRaisedButton}"
+                                        Background="#2E7D32" BorderBrush="#2E7D32"/>
+                            </StackPanel>
+                        </materialDesign:Card>
+
+                        <!-- Kitap Excel Aktarım Ayarları Kartı -->
+                        <materialDesign:Card Padding="30" Margin="0,20,0,0" UniformCornerRadius="12">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                                    <materialDesign:PackIcon Kind="MicrosoftExcel" Width="24" Height="24" Foreground="#2E7D32" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Kitap Excel Sütun Ayarları" FontWeight="Bold" FontSize="18" VerticalAlignment="Center" Foreground="#444"/>
+                                </StackPanel>
+
+                                <TextBlock Text="Excel'deki sütun numaralarını girin (Örn: A sütunu için 1, B için 2)" FontSize="13" Foreground="#666" Margin="0,0,0,15"/>
+
+                                <Grid Margin="0,0,0,15">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="20"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="20"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="txtExcelKitapBarkodSutun" materialDesign:HintAssist.Hint="Barkod Sütunu" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Text="1"/>
+                                    <TextBox x:Name="txtExcelKitapAdiSutun" Grid.Column="2" materialDesign:HintAssist.Hint="Kitap Adı Sütunu" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Text="2"/>
+                                    <TextBox x:Name="txtExcelKitapYazarSutun" Grid.Column="4" materialDesign:HintAssist.Hint="Yazar Sütunu" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Text="3"/>
+                                </Grid>
+                                <Grid Margin="0,0,0,15">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="20"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="20"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="txtExcelKitapKategoriSutun" materialDesign:HintAssist.Hint="Kategori Sütunu" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Text="4"/>
+                                    <TextBox x:Name="txtExcelKitapStokSutun" Grid.Column="2" materialDesign:HintAssist.Hint="Stok Sütunu" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Text="5"/>
+                                </Grid>
+
+                                <Button Content="Sütun Ayarlarını Kaydet" HorizontalAlignment="Right"
+                                        Click="AyarlariKaydet_Click"
+                                        Style="{StaticResource MaterialDesignRaisedButton}"
+                                        Background="#2E7D32" BorderBrush="#2E7D32"/>
+                            </StackPanel>
+                        </materialDesign:Card>
+
+                        <!-- Yapımcılar Kartı -->
+                        <materialDesign:Card Padding="30" Margin="0,20,0,0" UniformCornerRadius="12" Background="#F5F5F5">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,15" HorizontalAlignment="Center">
+                                    <materialDesign:PackIcon Kind="CodeBraces" Width="24" Height="24" Foreground="#607D8B" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Yapımcılar" FontWeight="Bold" FontSize="18" VerticalAlignment="Center" Foreground="#607D8B"/>
+                                </StackPanel>
+
+                                <TextBlock Text="BAŞAKŞEHİR Bahçeşehir Borsa İstanbul Mesleki ve Teknik Anadolu Lisesi" FontSize="14" FontWeight="SemiBold" Foreground="#444" TextWrapping="Wrap" TextAlignment="Center" Margin="0,0,0,15"/>
+
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                                        <TextBlock Text="Yusuf Ziya Ayabakan" FontWeight="Bold" FontSize="13" Foreground="#333" TextAlignment="Center"/>
+                                        <TextBlock Text="(ANA GELİŞTİRCİ)" FontSize="11" Foreground="#00BCD4" FontWeight="SemiBold" TextAlignment="Center"/>
+                                        <TextBlock Text="ayabakanziya@gmail.com" FontSize="11" Foreground="#888" TextAlignment="Center"/>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                                        <TextBlock Text="Görkem Özer" FontWeight="Bold" FontSize="13" Foreground="#333" TextAlignment="Center"/>
+                                        <TextBlock Text="(TASARIMCI)" FontSize="11" Foreground="#9C27B0" FontWeight="SemiBold" TextAlignment="Center"/>
+                                        <TextBlock Text="gorke345@gmail.com" FontSize="11" Foreground="#888" TextAlignment="Center"/>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                                        <TextBlock Text="Eymen Doğan" FontWeight="Bold" FontSize="13" Foreground="#333" TextAlignment="Center"/>
+                                        <TextBlock Text="(Hata Ayıklama - Tester)" FontSize="11" Foreground="#FF9800" FontWeight="SemiBold" TextAlignment="Center"/>
+                                        <TextBlock Text="eymendogannn50@gmail.com" FontSize="11" Foreground="#888" TextAlignment="Center"/>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="3" HorizontalAlignment="Center">
+                                        <TextBlock Text="Ensar Demircan" FontWeight="Bold" FontSize="13" Foreground="#333" TextAlignment="Center"/>
+                                        <TextBlock Text="(Excel Sorumlusu)" FontSize="11" Foreground="#2E7D32" FontWeight="SemiBold" TextAlignment="Center"/>
+                                        <TextBlock Text="muhammed.ensar.demircan@gmail.com" FontSize="11" Foreground="#888" TextAlignment="Center"/>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </materialDesign:Card>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+
+            <!-- kitap yönetimi gorunumu burasi gizli basta -->
+            <Grid x:Name="viewKitapYonetimi" Grid.RowSpan="2" Visibility="Collapsed" Background="Transparent" Grid.ColumnSpan="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Margin="50,40,50,20">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Kitap Yönetimi" FontSize="32" FontWeight="Bold" Foreground="#006064"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                <TextBlock Text="Toplam Kitap: " FontSize="15" Foreground="#00838F"/>
+                                <TextBlock x:Name="txtToplamKitap" Text="0" FontSize="15" FontWeight="Bold" Foreground="#00838F"/>
+                                <TextBlock Text="  |  Toplam Stok: " FontSize="15" Foreground="#00838F" Margin="10,0,0,0"/>
+                                <TextBlock x:Name="txtToplamStok" Text="0" FontSize="15" FontWeight="Bold" Foreground="#00838F"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                            <Button Content="Tüm Kitapları Sil" Click="TumKitaplariSil_Click" Style="{StaticResource MaterialDesignRaisedButton}" Background="#E53935" BorderBrush="#E53935" Foreground="White" Height="40" Margin="0,0,10,0"/>
+                            <Button Content="Excel Şablonu" Click="KitapExcelSablon_Click" Style="{StaticResource MaterialDesignOutlinedButton}" Foreground="#2E7D32" BorderBrush="#2E7D32" Height="40" Margin="0,0,10,0"/>
+                            <Button Content="Excel'e Aktar" Click="KitaplariExceleAktar_Click" Style="{StaticResource MaterialDesignOutlinedButton}" Foreground="#1565C0" BorderBrush="#1565C0" Height="40" Margin="0,0,10,0">
+                                <Button.ToolTip>Mevcut kitapları Excel (CSV) dosyasına dışa aktarır</Button.ToolTip>
+                            </Button>
+                            <Button Content="Excel'den Aktar" Click="KitapExcelAktar_Click" Style="{StaticResource MaterialDesignRaisedButton}" Background="#4CAF50" BorderBrush="#4CAF50" Foreground="White" Height="40" Margin="0,0,10,0"/>
+                            <Button Content="DB'den Aktar" Click="DatabaseIceriAktar_Click" Style="{StaticResource MaterialDesignRaisedButton}" Background="#FF9800" BorderBrush="#FF9800" Foreground="White" Height="40" Margin="0,0,10,0">
+                                <Button.ToolTip>SQLite (.db) veritabanı dosyasından kitap ve üye verilerini içe aktarır</Button.ToolTip>
+                            </Button>
+                            <Button Content="DB İndir" Click="VeritabaniIndir_Click" Style="{StaticResource MaterialDesignOutlinedButton}" Foreground="#7B1FA2" BorderBrush="#7B1FA2" Height="40" Margin="0,0,10,0">
+                                <Button.ToolTip>Tüm veritabanını (kitaplar, üyeler, ödünç işlemleri) SQLite (.db) dosyası olarak indirir</Button.ToolTip>
+                            </Button>
+                            <Button Content="Yeni Kitap Ekle" Click="YeniKitapEkle_Click" Style="{StaticResource MaterialDesignRaisedButton}" Background="#00BCD4" BorderBrush="#00BCD4" Height="40"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <materialDesign:Card Margin="0,30,0,0" UniformCornerRadius="10" Padding="20" Background="White">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBox x:Name="txtKitapAra" materialDesign:HintAssist.Hint="Kitap Adı veya Yazar Ara" Margin="0,0,10,0" Style="{StaticResource MaterialDesignFloatingHintTextBox}" FontSize="14" TextChanged="txtKitapAra_TextChanged"/>
+                            <ComboBox x:Name="cmbKategoriFiltre" Grid.Column="1" materialDesign:HintAssist.Hint="Kategori" Margin="10,0,10,0" Style="{StaticResource MaterialDesignFloatingHintComboBox}" FontSize="14" SelectionChanged="cmbKategoriFiltre_SelectionChanged">
+                                <ComboBoxItem Content="Tümü" IsSelected="True"/>
+                                <ComboBoxItem Content="000 - Bilgisayar bilimi, enformatik &amp; genel çalışmalar"/>
+                                <ComboBoxItem Content="100 - Felsefe ve psikoloji"/>
+                                <ComboBoxItem Content="200 - Din"/>
+                                <ComboBoxItem Content="300 - Sosyal bilimler"/>
+                                <ComboBoxItem Content="400 - Dil"/>
+                                <ComboBoxItem Content="500 - Temel bilimler"/>
+                                <ComboBoxItem Content="600 - Teknoloji"/>
+                                <ComboBoxItem Content="700 - Sanat ve yaratıcılık"/>
+                                <ComboBoxItem Content="800 - Edebiyat"/>
+                                <ComboBoxItem Content="900 - Tarih ve coğrafya"/>
+                            </ComboBox>
+                        </Grid>
+                    </materialDesign:Card>
+                </StackPanel>
+
+                <materialDesign:Card Margin="40,0,40,40" UniformCornerRadius="12" Grid.Row="1">
+                    <DataGrid x:Name="dgKitaplar" 
+                              AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+                              SelectionMode="Single" SelectionUnit="FullRow"
+                              HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                              Background="White" materialDesign:DataGridAssist.CellPadding="15 20 15 20" Margin="0,10,0,0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Visibility="Hidden"/>
+                            <DataGridTextColumn Header="BARKOD" Binding="{Binding Barkod}" Width="120"/>
+                            <DataGridTextColumn Header="KİTAP ADI" Binding="{Binding KitapAdi}" Width="*" FontWeight="Bold"/>
+                            <DataGridTextColumn Header="YAZAR" Binding="{Binding Yazar}" Width="150"/>
+                            <DataGridTextColumn Header="KATEGORİ" Binding="{Binding Kategori}" Width="120"/>
+                            <DataGridTextColumn Header="STOK" Binding="{Binding Stok}" Width="80"/>
+
+                            <DataGridTemplateColumn Header="İŞLEMLER" Width="150">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <Button Style="{StaticResource MaterialDesignIconButton}" ToolTip="Düzenle" Click="KitapDuzenle_Click" Foreground="#2196F3" Width="32" Height="32">
+                                                <materialDesign:PackIcon Kind="Pencil" />
+                                            </Button>
+                                            <Button Style="{StaticResource MaterialDesignIconButton}" ToolTip="Sil" Click="KitapSil_Click" Foreground="#E53935" Width="32" Height="32">
+                                                <materialDesign:PackIcon Kind="Delete" />
+                                            </Button>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </materialDesign:Card>
+            </Grid>
+
+            <!-- Üye Yönetimi Görünümü -->
+            <Grid x:Name="viewUyeYonetimi" Grid.RowSpan="2" Visibility="Collapsed" Background="Transparent" Grid.ColumnSpan="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Margin="50,40,50,20">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Üye Yönetimi" FontSize="32" FontWeight="Bold" Foreground="#006064"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                <TextBlock Text="Kütüphane üyelerini buradan ekleyip düzenleyebilirsiniz. Toplam Üye: " FontSize="15" Foreground="#00838F"/>
+                                <TextBlock x:Name="txtToplamUye" Text="0" FontSize="15" FontWeight="Bold" Foreground="#00838F"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button x:Name="btnTumUyeleriSil" Content="Tüm Üyeleri Sil" Click="TumUyeleriSil_Click" Style="{StaticResource MaterialDesignRaisedButton}" Background="#E53935" BorderBrush="#E53935" Foreground="White" Height="40" Margin="0,0,10,0"/>
+                            <Button Content="Excel'e Aktar" Click="UyeleriExceleAktar_Click" Style="{StaticResource MaterialDesignOutlinedButton}" Foreground="#1565C0" BorderBrush="#1565C0" Height="40" Margin="0,0,10,0">
+                                <Button.ToolTip>Üye listesini CSV dosyasına dışa aktarır</Button.ToolTip>
+                            </Button>
+                            <Button Content="Excel'den İçe Aktar" Click="ExceldenIceriAktar_Click" Style="{StaticResource MaterialDesignRaisedButton}" Background="#4CAF50" BorderBrush="#4CAF50" Foreground="White" Height="40" Margin="0,0,10,0">
+                                <Button.ToolTip>Öğrencileri Excel dosyasından topluca ekler</Button.ToolTip>
+                            </Button>
+                            <Button Content="Yeni Üye Ekle" Click="YeniUyeEkle_Click" Style="{StaticResource MaterialDesignRaisedButton}" Background="#00BCD4" BorderBrush="#00BCD4" Height="40"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <materialDesign:Card Margin="0,30,0,0" UniformCornerRadius="10" Padding="20" Background="White">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBox x:Name="txtUyeAra" materialDesign:HintAssist.Hint="Ad Soyad Ara" Margin="0,0,10,0" Style="{StaticResource MaterialDesignFloatingHintTextBox}" FontSize="14" TextChanged="UyeFiltre_Changed"/>
+                            <TextBox x:Name="txtUyeNoAra" Grid.Column="1" materialDesign:HintAssist.Hint="Okul No Ara" Margin="10,0,10,0" Style="{StaticResource MaterialDesignFloatingHintTextBox}" FontSize="14" TextChanged="UyeFiltre_Changed"/>
+                            <TextBox x:Name="txtUyeSinifAra" Grid.Column="2" materialDesign:HintAssist.Hint="Sınıf Ara" Margin="10,0,0,0" Style="{StaticResource MaterialDesignFloatingHintTextBox}" FontSize="14" TextChanged="UyeFiltre_Changed"/>
+
+                            <TextBox x:Name="txtUyeBarkodAra" Grid.Row="1" Grid.Column="0" materialDesign:HintAssist.Hint="Barkod Ara" Margin="0,15,10,0" Style="{StaticResource MaterialDesignFloatingHintTextBox}" FontSize="14" TextChanged="UyeFiltre_Changed"/>
+                            <TextBox x:Name="txtUyeTelefonAra" Grid.Row="1" Grid.Column="1" materialDesign:HintAssist.Hint="Telefon Ara" Margin="10,15,10,0" Style="{StaticResource MaterialDesignFloatingHintTextBox}" FontSize="14" TextChanged="UyeFiltre_Changed"/>
+                            <TextBox x:Name="txtUyeEpostaAra" Grid.Row="1" Grid.Column="2" materialDesign:HintAssist.Hint="E-Posta Ara" Margin="10,15,0,0" Style="{StaticResource MaterialDesignFloatingHintTextBox}" FontSize="14" TextChanged="UyeFiltre_Changed"/>
+                        </Grid>
+                    </materialDesign:Card>
+                </StackPanel>
+
+                <materialDesign:Card Margin="40,0,40,40" UniformCornerRadius="12" Grid.Row="1">
+                    <DataGrid x:Name="dgUyeler" 
+                              AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+                              SelectionMode="Single" SelectionUnit="FullRow"
+                              HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                              Background="White" materialDesign:DataGridAssist.CellPadding="15 20 15 20" Margin="0,10,0,0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Visibility="Hidden"/>
+                            <DataGridTextColumn Header="BARKOD" Binding="{Binding Barkod}" Width="110" FontWeight="Bold"/>
+                            <DataGridTextColumn Header="OKUL NO" Binding="{Binding OkulNo}" Width="90" FontWeight="Bold"/>
+                            <DataGridTextColumn Header="AD SOYAD" Binding="{Binding AdSoyad}" Width="*" FontWeight="Bold"/>
+                            <DataGridTextColumn Header="SINIF" Binding="{Binding Sinif}" Width="100"/>
+                            <DataGridTextColumn Header="TELEFON" Binding="{Binding Telefon}" Width="150"/>
+                            <DataGridTextColumn Header="E-POSTA" Binding="{Binding Eposta}" Width="200"/>
+                            <DataGridTextColumn Header="KAYIT TARİHİ" Binding="{Binding KayitTarihi, StringFormat=\{0:dd.MM.yyyy\}}" Width="120"/>
+
+                            <DataGridTemplateColumn Header="İŞLEMLER" Width="180">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <Button Style="{StaticResource MaterialDesignIconButton}" ToolTip="Ödünç Geçmişi" Click="UyeOduncGecmisi_Click" Foreground="#FF9800" Width="32" Height="32">
+                                                <materialDesign:PackIcon Kind="History" />
+                                            </Button>
+                                            <Button Style="{StaticResource MaterialDesignIconButton}" ToolTip="Düzenle" Click="UyeDuzenle_Click" Foreground="#2196F3" Width="32" Height="32">
+                                                <materialDesign:PackIcon Kind="Pencil" />
+                                            </Button>
+                                            <Button Style="{StaticResource MaterialDesignIconButton}" ToolTip="Sil" Click="UyeSil_Click" Foreground="#E53935" Width="32" Height="32">
+                                                <materialDesign:PackIcon Kind="Delete" />
+                                            </Button>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </materialDesign:Card>
+            </Grid>
+
+            <!-- Kayıt Defteri (Raporlar) Görünümü -->
+            <Grid x:Name="viewRaporlar" Grid.RowSpan="2" Visibility="Collapsed" Background="Transparent" Grid.ColumnSpan="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Margin="50,40,50,20">
+                    <TextBlock Text="Kayıt Defteri" FontSize="32" FontWeight="Bold" Foreground="#006064"/>
+                    <TextBlock Text="Sistemdeki tüm hareketleri ve logları buradan inceleyebilirsiniz." FontSize="15" Foreground="#00838F" Margin="0,5,0,0"/>
+
+                    <materialDesign:Card Margin="0,30,0,0" UniformCornerRadius="10" Padding="20" Background="White">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBox x:Name="txtLogAra" materialDesign:HintAssist.Hint="İşlem veya Kullanıcı Ara" Margin="0,0,10,0" Style="{StaticResource MaterialDesignFloatingHintTextBox}" FontSize="14" TextChanged="LogFiltrele_Changed"/>
+                            <ComboBox x:Name="cmbLogTuru" Grid.Column="1" materialDesign:HintAssist.Hint="İşlem Türü" Margin="10,0,10,0" Style="{StaticResource MaterialDesignFloatingHintComboBox}" FontSize="14" SelectionChanged="LogFiltrele_Changed">
+                                <ComboBoxItem Content="Tümü" IsSelected="True"/>
+                                <ComboBoxItem Content="Ödünç İşlemleri"/>
+                                <ComboBoxItem Content="Üye İşlemleri"/>
+                                <ComboBoxItem Content="Kitap İşlemleri"/>
+                                <ComboBoxItem Content="Sistem"/>
+                            </ComboBox>
+                            <DatePicker x:Name="dpLogBaslangic" Grid.Column="2" materialDesign:HintAssist.Hint="Başlangıç Tarihi" Margin="10,0,10,0" Style="{StaticResource MaterialDesignFloatingHintDatePicker}" FontSize="14" SelectedDateChanged="LogFiltrele_Changed"/>
+                            <DatePicker x:Name="dpLogBitis" Grid.Column="3" materialDesign:HintAssist.Hint="Bitiş Tarihi" Margin="10,0,10,0" Style="{StaticResource MaterialDesignFloatingHintDatePicker}" FontSize="14" SelectedDateChanged="LogFiltrele_Changed"/>
+
+                            <Button Grid.Column="4" Content="Temizle" Click="LogFiltreTemizle_Click" Width="100" Margin="10,10,10,0" Style="{StaticResource MaterialDesignOutlinedButton}" Foreground="#00BCD4" BorderBrush="#00BCD4"/>
+                            <Button x:Name="btnTumLoglariSil" Grid.Column="5" Content="Tüm Logları Sil" Click="TumLoglariSil_Click" Width="140" Margin="0,10,0,0" Style="{StaticResource MaterialDesignFlatButton}" Foreground="#E53935"/>
+                        </Grid>
+                    </materialDesign:Card>
+                </StackPanel>
+
+                <materialDesign:Card Margin="40,0,40,40" UniformCornerRadius="12" Grid.Row="1">
+                    <DataGrid x:Name="dgLoglar" 
+                              AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+                              SelectionMode="Single" SelectionUnit="FullRow"
+                              HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                              Background="White" materialDesign:DataGridAssist.CellPadding="15 20 15 20" Margin="0,10,0,0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="TARİH" Binding="{Binding Tarih, StringFormat=\{0:dd.MM.yyyy HH:mm:ss\}}" Width="160"/>
+                            <DataGridTextColumn Header="KULLANICI" Binding="{Binding Kullanici}" Width="120" FontWeight="Bold"/>
+                            <DataGridTemplateColumn Header="İŞLEM DETAYI" Width="*">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <materialDesign:PackIcon Kind="{Binding IconKind}" Foreground="{Binding LogRenk}" Width="18" Height="18" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                            <TextBlock Text="{Binding Islem}" Foreground="{Binding LogRenk}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </materialDesign:Card>
+            </Grid>
+        </Grid>
+
+        <!-- tam ekran kar efekti buraya koyduk en ustte olsun diye -->
+        <Canvas x:Name="canvasKar" Grid.ColumnSpan="4" IsHitTestVisible="False" Visibility="Collapsed">
+            <!-- kar taneleri kodla eklendi -->
+        </Canvas>
+
+        <!-- MODAL OVERLAY -->
+        <Grid x:Name="gridModalOverlay" Grid.ColumnSpan="4" Background="#99000000" Visibility="Collapsed" Panel.ZIndex="100">
+
+            <!-- Ödünç Ver Modal -->
+            <materialDesign:Card x:Name="modalOduncVer" Width="400" VerticalAlignment="Center" HorizontalAlignment="Center" UniformCornerRadius="15" Padding="30" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="Kitap Ödünç Ver" FontSize="24" FontWeight="Bold" Foreground="#00BCD4" Margin="0,0,0,20"/>
+
+                    <TextBox x:Name="txtOduncBarkod" materialDesign:HintAssist.Hint="Kitap Barkodu" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,15" FontSize="16"/>
+                    <TextBox x:Name="txtOduncUyeBarkod" materialDesign:HintAssist.Hint="Öğrenci Barkodu" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,15" FontSize="16"/>
+                    <TextBlock Text="VEYA" HorizontalAlignment="Center" Foreground="Gray" Margin="0,0,0,15"/>
+                    <TextBox x:Name="txtOduncUyeOkulNo" materialDesign:HintAssist.Hint="Öğrenci Okul No" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,15" FontSize="16"/>
+                    <DatePicker x:Name="dpTeslimTarihi" materialDesign:HintAssist.Hint="Teslim Tarihi" Style="{StaticResource MaterialDesignFloatingHintDatePicker}" Margin="0,0,0,25" FontSize="16"/>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="İptal" Click="ModalKapat_Click" Style="{StaticResource MaterialDesignFlatButton}" Foreground="#D32F2F" Margin="0,0,10,0"/>
+                        <Button x:Name="btnOduncKaydet" Content="Ödünç Ver" Click="OduncKaydet_Click" Style="{StaticResource MaterialDesignRaisedButton}" Background="#00BCD4" BorderBrush="#00BCD4"/>
+                    </StackPanel>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <!-- Ödünç Düzenle Modal -->
+            <materialDesign:Card x:Name="modalOduncDuzenle" Width="400" VerticalAlignment="Center" HorizontalAlignment="Center" UniformCornerRadius="15" Padding="30" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="Ödünç İşlemi Düzenle" FontSize="24" FontWeight="Bold" Foreground="#00BCD4" Margin="0,0,0,20"/>
+
+                    <TextBox x:Name="txtDuzenleBarkod" materialDesign:HintAssist.Hint="Kitap Barkodu" IsEnabled="False" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,15" FontSize="16"/>
+                    <TextBox x:Name="txtDuzenleUyeAdi" materialDesign:HintAssist.Hint="Üye Adı" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,15" FontSize="16"/>
+                    <TextBox x:Name="txtDuzenleSinif" materialDesign:HintAssist.Hint="Sınıf" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,15" FontSize="16"/>
+
+                    <ComboBox x:Name="cmbDuzenleDurum" materialDesign:HintAssist.Hint="Son Durum" Style="{StaticResource MaterialDesignFloatingHintComboBox}" Margin="0,0,0,15" FontSize="16" SelectionChanged="cmbDuzenleDurum_SelectionChanged">
+                        <ComboBoxItem Content="Ödünçte"/>
+                        <ComboBoxItem Content="Teslim Edildi"/>
+                        <ComboBoxItem Content="Gecikmiş"/>
+                        <ComboBoxItem Content="Kayıp Bildirildi"/>
+                    </ComboBox>
+
+                    <DatePicker x:Name="dpDuzenleTeslimTarihi" materialDesign:HintAssist.Hint="Teslim Tarihi" Style="{StaticResource MaterialDesignFloatingHintDatePicker}" Margin="0,0,0,25" FontSize="16"/>
+
+                    <Grid>
+                        <Button x:Name="btnDuzenleKaldir" Content="Kaldır" Click="OduncDuzenleKaldir_Click" Style="{StaticResource MaterialDesignFlatButton}" Foreground="#D32F2F" HorizontalAlignment="Left"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Content="İptal" Click="ModalKapat_Click" Style="{StaticResource MaterialDesignFlatButton}" Foreground="#757575" Margin="0,0,10,0"/>
+                            <Button x:Name="btnDuzenleKaydet" Content="Kaydet" Click="OduncDuzenleKaydet_Click" Style="{StaticResource MaterialDesignRaisedButton}" Background="#00BCD4" BorderBrush="#00BCD4"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <!-- Kitap Ekle/Düzenle Modal -->
+            <materialDesign:Card x:Name="modalKitap" Width="450" VerticalAlignment="Center" HorizontalAlignment="Center" UniformCornerRadius="15" Padding="30" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock x:Name="txtModalKitapBaslik" Text="Yeni Kitap Ekle" FontSize="24" FontWeight="Bold" Foreground="#00BCD4" Margin="0,0,0,20"/>
+
+                    <Grid Margin="0,0,0,15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="txtYeniBarkod" materialDesign:HintAssist.Hint="Barkod / ISBN veya Kitap Adı (Sorgula)" Style="{StaticResource MaterialDesignFloatingHintTextBox}" FontSize="16" KeyDown="txtYeniBarkod_KeyDown"/>
+                        <Button Grid.Column="1" Style="{StaticResource MaterialDesignIconButton}" ToolTip="ISBN veya Kitap Adı ile İnternetten Kitap Bilgisi Getir (Google Books, TBMM Kütüphanesi, OpenLibrary, KitapYurdu, İnciKitap, TÜBİTAK)" Click="InternettenKitapBul_Click" Foreground="#00BCD4" Margin="10,0,0,0">
+                            <materialDesign:PackIcon Kind="CloudSearch" />
+                        </Button>
+                    </Grid>
+
+                    <TextBox x:Name="txtYeniKitapAdi" materialDesign:HintAssist.Hint="Kitap Adı" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,15" FontSize="16"/>
+                    <TextBox x:Name="txtYeniYazar" materialDesign:HintAssist.Hint="Yazar" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,15" FontSize="16"/>
+
+                    <Grid Margin="0,0,0,15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <ComboBox x:Name="cmbYeniKategori" materialDesign:HintAssist.Hint="Kategori" Style="{StaticResource MaterialDesignFloatingHintComboBox}" FontSize="16">
+                            <ComboBoxItem Content="000 - Bilgisayar bilimi, enformatik &amp; genel çalışmalar"/>
+                            <ComboBoxItem Content="100 - Felsefe ve psikoloji"/>
+                            <ComboBoxItem Content="200 - Din"/>
+                            <ComboBoxItem Content="300 - Sosyal bilimler"/>
+                            <ComboBoxItem Content="400 - Dil"/>
+                            <ComboBoxItem Content="500 - Temel bilimler"/>
+                            <ComboBoxItem Content="600 - Teknoloji"/>
+                            <ComboBoxItem Content="700 - Sanat ve yaratıcılık"/>
+                            <ComboBoxItem Content="800 - Edebiyat"/>
+                            <ComboBoxItem Content="900 - Tarih ve coğrafya"/>
+                        </ComboBox>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="10,0,0,0">
+                            <Button Style="{StaticResource MaterialDesignIconButton}" ToolTip="Yeni Kategori Ekle" Click="YeniKategoriEkle_Click" Foreground="#00BCD4">
+                                <materialDesign:PackIcon Kind="Plus" />
+                            </Button>
+                            <Button Style="{StaticResource MaterialDesignIconButton}" ToolTip="Kategori Sil" Click="KategoriSil_Click" Foreground="#E53935" Margin="5,0,0,0">
+                                <materialDesign:PackIcon Kind="Minus" />
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBox x:Name="txtYeniStok" materialDesign:HintAssist.Hint="Stok" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,25" FontSize="16" PreviewTextInput="SadeceSayi_PreviewTextInput"/>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="İptal" Click="ModalKapat_Click" Style="{StaticResource MaterialDesignFlatButton}" Foreground="#D32F2F" Margin="0,0,10,0"/>
+                        <Button x:Name="btnKitapKaydet" Content="Kaydet" Click="KitapKaydet_Click" Style="{StaticResource MaterialDesignRaisedButton}" Background="#00BCD4" BorderBrush="#00BCD4"/>
+                    </StackPanel>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <!-- Kategori Ekle Modal -->
+            <materialDesign:Card x:Name="modalKategori" Width="350" VerticalAlignment="Center" HorizontalAlignment="Center" UniformCornerRadius="15" Padding="30" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="Yeni Kategori Ekle" FontSize="24" FontWeight="Bold" Foreground="#00BCD4" Margin="0,0,0,20"/>
+
+                    <TextBox x:Name="txtYeniKategoriAdi" materialDesign:HintAssist.Hint="Kategori Adı" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,25" FontSize="16"/>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="İptal" Click="ModalKategoriKapat_Click" Style="{StaticResource MaterialDesignFlatButton}" Foreground="#D32F2F" Margin="0,0,10,0"/>
+                        <Button Content="Ekle" Click="KategoriKaydet_Click" Style="{StaticResource MaterialDesignRaisedButton}" Background="#00BCD4" BorderBrush="#00BCD4"/>
+                    </StackPanel>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <!-- Üye Ekle/Düzenle Modal -->
+            <materialDesign:Card x:Name="modalUye" Width="400" VerticalAlignment="Center" HorizontalAlignment="Center" UniformCornerRadius="15" Padding="30" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock x:Name="txtModalUyeBaslik" Text="Yeni Üye Ekle" FontSize="24" FontWeight="Bold" Foreground="#00BCD4" Margin="0,0,0,20"/>
+
+                    <TextBox x:Name="txtYeniUyeBarkod" materialDesign:HintAssist.Hint="Barkod" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,15" FontSize="16"/>
+                    <TextBox x:Name="txtYeniUyeOkulNo" materialDesign:HintAssist.Hint="Okul No" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,15" FontSize="16"/>
+                    <TextBox x:Name="txtYeniUyeAdSoyad" materialDesign:HintAssist.Hint="Ad Soyad" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,15" FontSize="16"/>
+                    <TextBox x:Name="txtYeniUyeSinif" materialDesign:HintAssist.Hint="Sınıf" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,15" FontSize="16"/>
+                    <TextBox x:Name="txtYeniUyeTelefon" materialDesign:HintAssist.Hint="Telefon" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,15" FontSize="16"/>
+                    <TextBox x:Name="txtYeniUyeEposta" materialDesign:HintAssist.Hint="E-Posta" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,25" FontSize="16"/>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="İptal" Click="ModalKapat_Click" Style="{StaticResource MaterialDesignFlatButton}" Foreground="#D32F2F" Margin="0,0,10,0"/>
+                        <Button x:Name="btnUyeKaydet" Content="Kaydet" Click="UyeKaydet_Click" Style="{StaticResource MaterialDesignRaisedButton}" Background="#00BCD4" BorderBrush="#00BCD4"/>
+                    </StackPanel>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <!-- Teslim Al Modal -->
+            <materialDesign:Card x:Name="modalTeslimAl" Width="400" VerticalAlignment="Center" HorizontalAlignment="Center" UniformCornerRadius="15" Padding="30" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="Kitap Teslim Al" FontSize="24" FontWeight="Bold" Foreground="#26C6DA" Margin="0,0,0,20"/>
+
+                    <TextBox x:Name="txtTeslimBarkod" materialDesign:HintAssist.Hint="Kitap Barkodu" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,15" FontSize="16"/>
+                    <TextBox x:Name="txtTeslimUyeBarkod" materialDesign:HintAssist.Hint="Öğrenci Barkodu" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,15" FontSize="16"/>
+                    <TextBlock Text="VEYA" HorizontalAlignment="Center" Foreground="Gray" Margin="0,0,0,15"/>
+                    <TextBox x:Name="txtTeslimUyeOkulNo" materialDesign:HintAssist.Hint="Öğrenci Okul No" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,25" FontSize="16"/>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="İptal" Click="ModalKapat_Click" Style="{StaticResource MaterialDesignFlatButton}" Foreground="#D32F2F" Margin="0,0,10,0"/>
+                        <Button Content="Teslim Al" Click="TeslimAlKaydet_Click" Style="{StaticResource MaterialDesignRaisedButton}" Background="#26C6DA" BorderBrush="#26C6DA"/>
+                    </StackPanel>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <!-- Giriş Modal -->
+            <materialDesign:Card x:Name="modalGiris" Width="350" VerticalAlignment="Center" HorizontalAlignment="Center" UniformCornerRadius="15" Padding="30" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="Yönetici Girişi" FontSize="24" FontWeight="Bold" Foreground="#00BCD4" Margin="0,0,0,20" HorizontalAlignment="Center"/>
+
+                    <PasswordBox x:Name="pwdGiris" materialDesign:HintAssist.Hint="Yönetici Şifresi" Style="{StaticResource MaterialDesignFloatingHintPasswordBox}" Margin="0,0,0,25" FontSize="16"/>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="İptal" Click="GirisIptal_Click" Style="{StaticResource MaterialDesignFlatButton}" Foreground="#D32F2F" Margin="0,0,10,0"/>
+                        <Button Content="Giriş Yap" Click="GirisYap_Click" Style="{StaticResource MaterialDesignRaisedButton}" Background="#00BCD4" BorderBrush="#00BCD4"/>
+                    </StackPanel>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <!-- Toplu Sil Modal -->
+            <materialDesign:Card x:Name="modalTopluSil" Width="400" VerticalAlignment="Center" HorizontalAlignment="Center" UniformCornerRadius="15" Padding="30" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="Toplu Kayıt Silme" FontSize="24" FontWeight="Bold" Foreground="#E53935" Margin="0,0,0,20"/>
+                    <TextBlock Text="Hangi kayıtları silmek istiyorsunuz?" FontSize="16" Margin="0,0,0,20" TextWrapping="Wrap"/>
+
+                    <RadioButton x:Name="rbSadeceTeslimEdilenler" Content="Sadece 'Teslim Edildi' olanları sil" IsChecked="True" Margin="0,0,0,10" FontSize="15"/>
+                    <RadioButton x:Name="rbTumKayitlar" Content="Tüm ödünç kayıtlarını sil" Margin="0,0,0,25" FontSize="15" Foreground="#D32F2F"/>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="İptal" Click="ModalKapat_Click" Style="{StaticResource MaterialDesignFlatButton}" Foreground="#757575" Margin="0,0,10,0"/>
+                        <Button Content="Sil" Click="TopluSilOnayla_Click" Style="{StaticResource MaterialDesignRaisedButton}" Background="#E53935" BorderBrush="#E53935"/>
+                    </StackPanel>
+                </StackPanel>
+            </materialDesign:Card>
+
+        </Grid>
+    </Grid>
+</Window>

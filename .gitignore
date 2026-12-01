@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+packages/
+publish/
+*.user
+*.pfx
+*.db
+*.xls
+*.XLS
