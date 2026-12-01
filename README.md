@@ -20,8 +20,8 @@ Visual Studio ile `KÜTÜPHANE WPF.slnx` dosyasını açın, NuGet paketlerini g
 
 ## Geliştirenler
 
-- [Yusuf Ziya Ayabakan](https://github.com/yusu88k)
-- [Görkem Özer](https://github.com/gorke345)
+- [Yusuf Ziya Ayabakan](https://github.com/yusu88k): yazılım geliştirme
+- [Görkem Özer](https://github.com/gorke345): tasarım
 
 ## Lisans
 
