@@ -18,6 +18,11 @@ Bahçeşehir Borsa İstanbul Mesleki ve Teknik Anadolu Lisesi için geliştirilm
 
 Visual Studio ile `KÜTÜPHANE WPF.slnx` dosyasını açın, NuGet paketlerini geri yükleyin ve çalıştırın. Varsayılan yönetici şifresi `admin`, ilk girişte Ayarlar'dan değiştirin.
 
+## Geliştirenler
+
+- [Yusuf Ziya Ayabakan](https://github.com/yusu88k)
+- [Görkem Özer](https://github.com/gorke345)
+
 ## Lisans
 
 © Yusuf Ziya Ayabakan, tüm hakları saklıdır. Yapay zeka destekli geliştirildi.
