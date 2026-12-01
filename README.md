@@ -26,4 +26,3 @@ Visual Studio ile `KÜTÜPHANE WPF.slnx` dosyasını açın, NuGet paketlerini g
 ## Lisans
 
 © Yusuf Ziya Ayabakan, tüm hakları saklıdır. Yapay zeka destekli geliştirildi.
-.
