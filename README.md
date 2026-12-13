@@ -1,6 +1,6 @@
 # Kütüphane Otomasyonu
 
-Bahçeşehir Borsa İstanbul Mesleki ve Teknik Anadolu Lisesi için geliştirilmiş, barkod okuyucu destekli okul kütüphanesi yönetim sistemi.
+Bahçeşehir <b>Borsa İstanbul Mesleki ve Teknik Anadolu Lisesi</b> için geliştirilmiş, barkod okuyucu destekli okul kütüphanesi yönetim sistemi.
 
 **Platform:** Windows masaüstü, WPF (.NET Framework 4.7.2), Material Design arayüz
 **Veritabanı:** SQLite (kurulumsuz) veya MySQL (XAMPP)
@@ -18,11 +18,11 @@ Bahçeşehir Borsa İstanbul Mesleki ve Teknik Anadolu Lisesi için geliştirilm
 
 Visual Studio ile `KÜTÜPHANE WPF.slnx` dosyasını açın, NuGet paketlerini geri yükleyin ve çalıştırın. Varsayılan yönetici şifresi `admin`, ilk girişte Ayarlar'dan değiştirin.
 
-## Geliştirenler
+### Geliştirenler
 
 - [Yusuf Ziya Ayabakan](https://github.com/yusu88k): Yazılım geliştirme & Developer
 - [Görkem Özer](https://github.com/gorke345): Tasarım & Maker
 
-## Lisans
+### Lisans
 
-© Yusuf Ziya Ayabakan, tüm hakları saklıdır. Yapay zeka destekli geliştirildi.
+© Yusuf Ziya Ayabakan, tüm hakları saklıdır. Üretken yapay zeka araçları desteğiyle geliştirildi.
