@@ -1,6 +1,6 @@
 # Kütüphane Otomasyonu
 
-Bahçeşehir <b>Borsa İstanbul Mesleki ve Teknik Anadolu Lisesi</b> için geliştirilmiş, barkod okuyucu destekli okul kütüphanesi yönetim sistemi.
+Bahçeşehir <b><i>Borsa İstanbul Mesleki ve Teknik Anadolu Lisesi</i></b> için geliştirilmiş, barkod okuyucu destekli okul kütüphanesi yönetim sistemi.
 
 **Platform:** Windows masaüstü, WPF (.NET Framework 4.7.2), Material Design arayüz
 **Veritabanı:** SQLite (kurulumsuz) veya MySQL (XAMPP)
